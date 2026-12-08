@@ -1,0 +1,18 @@
+{
+  "meter": "u/",
+  "feet": 3,
+  "lines": [
+    {
+      "text": "At dusk the lamps awake",
+      "stress": "u/ u/ u/"
+    },
+    {
+      "text": "Morning bells wake the square",
+      "stress": "/u // u/"
+    },
+    {
+      "text": "The windows catch the evening",
+      "stress": "u/ u/ u/ u"
+    }
+  ]
+}
