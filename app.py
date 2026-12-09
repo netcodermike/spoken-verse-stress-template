@@ -25,13 +25,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", type=Path)
     parser.add_argument("--json", action="store_true", help="write the complete structured result")
+    parser.add_argument("--align", action="store_true", help="compare marks using a minimum-edit alignment")
     args = parser.parse_args()
     try:
         data = json.loads(args.input.read_text(encoding="utf-8"), parse_float=float,
                           object_pairs_hook=object_from_pairs, parse_constant=invalid_constant)
         if not isinstance(data, dict):
             raise ValueError("the input must be a JSON object")
-        report = analyze(data)
+        report = analyze(data, args.align)
     except (OSError, ValueError, DecimalException, OverflowError) as error:
         parser.error(str(error))
     print(json.dumps(report, indent=2, allow_nan=False) if args.json else render(report))
